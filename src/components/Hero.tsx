@@ -3,6 +3,9 @@
 import Link from "next/link";
 
 export default function Hero() {
+  // Pre-set KES donation amounts (matching donations page)
+  const presetAmounts = [500, 1000, 2500, 5000];
+
   return (
     <section
       style={{
@@ -14,15 +17,63 @@ export default function Hero() {
       <div
         className="container"
         style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 0,
-          minHeight: "85vh",
-          alignItems: "center",
+          position: "relative",
+          zIndex: 2,
+          padding: "4rem 2rem",
+          maxWidth: 800,
+          margin: "0 auto",
         }}
       >
-        {/* Text */}
-        <div style={{ padding: "4rem 0", paddingRight: "3rem" }}>
+        {/* Abstract background shapes */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            borderRadius: "40px",
+            overflow: "hidden",
+          }}
+        >
+          {/* Gold sphere */}
+          <div
+            style={{
+              position: "absolute",
+              width: 400,
+              height: 400,
+              borderRadius: 50%",
+              background: "radial-gradient(circle at 30% 20%, #FCD34D 0%, transparent 50%)",
+              top: -100,
+              left: -100,
+            }}
+          />
+          {/* Rose sphere */}
+          <div
+            style={{
+              position: "absolute",
+              width: 350,
+              height: 350,
+              borderRadius: 50%",
+              background: "radial-gradient(circle at 70% 70%, #FB7185 0%, transparent 50%)",
+              bottom: -50,
+              right: -50,
+            }}
+          />
+          {/* Navy accent stripe */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 80,
+              background: "linear-gradient(to top, var(--navy) 0%, transparent 50%)",
+              opacity: 0.3,
+            }}
+          />
+        </div>
+
+        {/* Text content */}
+        <div style={{ marginBottom: "3rem" }}>
           <p
             style={{
               fontSize: "0.75rem",
@@ -60,7 +111,35 @@ export default function Hero() {
             children with autism and developmental conditions — and their
             families — across Kenya.
           </p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: "2.5rem" }}>
+
+          {/* Pre-set donation amounts in hero */}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: "2rem" }}>
+            {presetAmounts.map((val) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => alert(`Donating KES ${val.toLocaleString()} — thank you!`)}
+                style={{
+                  padding: "12px 24px",
+                  borderRadius: "var(--radius)",
+                  fontSize: "0.875rem",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  border: "1.5px solid var(--gray-100)",
+                  background: "var(--white)",
+                  color: "var(--navy)",
+                  transition: "all 200ms ease",
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+                }}
+              >
+                KES {val.toLocaleString()}
+              </button>
+            ))}
+          </div>
+
+          {/* CTA buttons */}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <Link href="/donate" className="btn btn--primary">
               Donate Now
             </Link>
@@ -68,110 +147,80 @@ export default function Hero() {
               See Our Programs
             </Link>
           </div>
-
-          {/* Stats row */}
-          <div
-            style={{
-              display: "flex",
-              gap: "2.5rem",
-              paddingTop: "2rem",
-              borderTop: "1px solid var(--gray-100)",
-            }}
-          >
-            {[
-              { num: "5+", label: "Counties reached" },
-              { num: "0", label: "Children turned away" },
-              { num: "100%", label: "Free services" },
-            ].map((s) => (
-              <div key={s.label}>
-                <div
-                  style={{
-                    fontSize: "1.5rem",
-                    fontWeight: 700,
-                    color: "var(--navy)",
-                    lineHeight: 1,
-                  }}
-                >
-                  {s.num}
-                </div>
-                <div
-                  style={{
-                    fontSize: "0.75rem",
-                    color: "var(--gray-500)",
-                    marginTop: 4,
-                  }}
-                >
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Image */}
+        {/* "What Your Donation Does" mini-list */}
         <div
           style={{
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "linear-gradient(135deg, rgba(43,174,142,0.04) 0%, rgba(27,45,107,0.04) 100%)",
-            borderRadius: "20px",
-            padding: "3rem",
-            minHeight: 400,
+            marginTop: "3rem",
+            paddingTop: "2rem",
+            borderTop: "1px solid var(--gray-100)",
+            color: "var(--gray-500)",
+            fontSize: "0.875rem",
+            lineHeight: 1.7,
           }}
         >
-          <img
-            src="/images/logo.jpg"
-            alt="Bloom Care Foundation Kenya"
-            style={{
-              width: 200,
-              height: 200,
-              objectFit: "contain",
-              borderRadius: "50%",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
-            }}
-          />
-          {/* Floating stat card */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: "2rem",
-              left: "-2rem",
-              background: "var(--white)",
-              borderRadius: 12,
-              padding: "1rem 1.25rem",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              zIndex: 2,
-            }}
-          >
-            <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 10,
-                background: "rgba(43,174,142,0.1)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 20,
-              }}
-            >
-              🌿
-            </div>
-            <div>
-              <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "var(--navy)" }}>
-                PBO Registered
-              </div>
-              <div style={{ fontSize: "0.6875rem", color: "var(--gray-500)" }}>
-                Act No. 18 of 2013
-              </div>
-            </div>
+          <div style={{ fontWeight: 600, color: "var(--navy)", marginBottom: "0.75rem" }}>
+            What Your Donation Supports:
+          </div>
+          <div style={{ display: "flex", gap: "1.5rem", marginBottom: "0.5rem" }}>
+            <span style={{ flexShrink: 0 }}>
+              ₦{presetAmounts[0].toLocaleString()} → 1 therapy session
+            </span>
+            <span style={{ flexShrink: 0 }}>
+              ₦{presetAmounts[1].toLocaleString()} → Sensory equipment
+            </span>
+          </div>
+          <div style={{ display: "flex", gap: "1.5rem" }}>
+            <span style={{ flexShrink: 0 }}>
+              ₦{presetAmounts[2].toLocaleString()} → Caregiver training
+            </span>
+            <span style={{ flexShrink: 0 }}>
+              ₦{presetAmounts[3].toLocaleString()} → Full monthly support
+            </span>
           </div>
         </div>
+      </div>
+
+      {/* Decorative abstract shapes outside container */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          borderRadius: "40px",
+          overflow: "hidden",
+          zIndex: 1,
+        }}
+      >
+        {/* Floating teal circle */}
+        <div
+          style={{
+            position: "absolute",
+            width: 300,
+            height: 300,
+            borderRadius: 50%",
+            background: "var(--teal)",
+            opacity: 0.08,
+            top: 50,
+            left: 50,
+            transform: "translate(-50%, -50%)",
+          }}
+        />
+        {/* Gold circle */}
+        <div
+          style={{
+            position: "absolute",
+            width: 200,
+            height: 200,
+            borderRadius: 50%",
+            background: "var(--gold)",
+            opacity: 0.06,
+            bottom: 50,
+            right: 50,
+            transform: "translate(50%, 50%)",
+          }}
+        />
       </div>
     </section>
   );
