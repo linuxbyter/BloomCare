@@ -45,7 +45,7 @@ const contactContent = (
         <p>
           <strong>Email:</strong> <a href="mailto:info@bloomcarekenya.org" style={{ color: "var(--gold)", textDecoration: "none" }}>info@bloomcarekenya.org</a>
         </p>
-      </p>
+      </div>
     </div>
     <div style={{ marginTop: "2rem", display: "flex", gap: "2rem", justifyContent: "center", flexWrap: "wrap" }}>
       <a

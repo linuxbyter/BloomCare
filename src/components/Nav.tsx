@@ -75,8 +75,12 @@ export default function Nav() {
                 boxShadow: "0 4px 20px rgba(43, 174, 142, 0.4)",
                 transition: "transform 0.3s ease",
               }}
-              onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
-              onMouseOut={(e) => e.target.style.transform = "scale(1)"}}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = "scale(1.1)";
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
             />
             <span
               style={{
