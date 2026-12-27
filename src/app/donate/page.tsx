@@ -1,9 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 const presetAmounts = [500, 1000, 2500, 5000];
+
+// The URL only changes on navigation (each visit remounts this page),
+// so no scroll-style subscription is needed — but useSyncExternalStore
+// keeps server and client snapshots in sync without hydration errors.
+const subscribeToUrl = () => () => {};
+function readPresetFromUrl(): number {
+  const value = Number(new URLSearchParams(window.location.search).get("amount"));
+  return presetAmounts.includes(value) ? value : 0;
+}
 
 export default function DonatePage() {
   const router = useRouter();
@@ -15,7 +24,11 @@ export default function DonatePage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const selectedAmount = amount || (customAmount ? Number(customAmount) : 0);
+  // Pre-select an amount when arriving from the hero buttons: /donate?amount=500
+  const presetFromUrl = useSyncExternalStore(subscribeToUrl, readPresetFromUrl, () => 0);
+
+  const activeAmount = amount || (customAmount ? 0 : presetFromUrl);
+  const selectedAmount = amount || (customAmount ? Number(customAmount) : presetFromUrl);
 
   function handlePreset(val: number) {
     setAmount(val);
@@ -37,7 +50,7 @@ export default function DonatePage() {
   return (
     <>
       {/* Hero */}
-      <section style={{ background: "var(--navy)", padding: "5rem 0 3rem", position: "relative", overflow: "hidden" }}>
+      <section style={{ background: "var(--navy)", padding: "7.5rem 0 3.5rem", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(43,174,142,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(43,174,142,0.035) 1px, transparent 1px)", backgroundSize: "48px 48px", pointerEvents: "none" }} aria-hidden="true" />
         <div className="container" style={{ position: "relative" }}>
           <p style={{ fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#7dffd6", marginBottom: "0.75rem" }}>Donate</p>
@@ -79,7 +92,7 @@ export default function DonatePage() {
                   <label style={{ display: "block", fontSize: "0.6875rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray-500)", marginBottom: "0.75rem" }}>Amount (KES)</label>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem", marginBottom: "0.75rem" }}>
                     {presetAmounts.map((val) => (
-                      <button key={val} type="button" onClick={() => handlePreset(val)} style={{ padding: "14px", borderRadius: "var(--radius)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", border: amount === val ? "none" : "1.5px solid var(--gray-100)", background: amount === val ? "var(--navy)" : "var(--gray-50)", color: amount === val ? "var(--white)" : "var(--gray-700)", transition: "all 200ms ease" }}>
+                      <button key={val} type="button" onClick={() => handlePreset(val)} style={{ padding: "14px", borderRadius: "var(--radius)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", border: activeAmount === val ? "none" : "1.5px solid var(--gray-100)", background: activeAmount === val ? "var(--navy)" : "var(--gray-50)", color: activeAmount === val ? "var(--white)" : "var(--gray-700)", transition: "all 200ms ease" }}>
                         {val.toLocaleString()}
                       </button>
                     ))}

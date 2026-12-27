@@ -1,115 +1,117 @@
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import PageHeader from "@/components/PageHeader";
+import type { Metadata } from "next";
 
-const privacyContent = (
-  <div style={{ padding: "3rem var(--pad-x)" }}>
-    <h1
-      style={{
-        fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
-        fontSize: "clamp(2.5rem, 6vw, 3.5rem)",
-        fontWeight: 700,
-        color: "var(--navy)",
-        marginBottom: "1.5rem",
-        letterSpacing: "-0.03em",
-      }}
-    >
-      Privacy Policy
-    </h1>
-    <p
-      style={{
-        fontSize: "1.125rem",
-        color: "var(--gray-400)",
-        lineHeight: 1.8,
-        marginBottom: "2rem",
-      }}
-    >
-      This privacy policy covers how Bloom Care Foundation Kenya collects, uses, discloses, and safeguards your information when you interact with our website and services. We are committed to protecting your privacy and ensuring data security.
-    </p>
-    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
-      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
-
-        Information We Collect
-      </h3>
-      <ul>
-        <li>Name and contact information when you choose to support us</li>
-        <li>Donation details for processing and receipt generation</li>
-        <li>Communication preferences for updates and news</li>
-      </ul>
-    </div>
-    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
-      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
-        How We Use Your Information
-      </h3>
-      <ul>
-        <li>To process donations and generate tax-compliant receipts</li>
-        <li>To communicate about our programs, events, and impact stories</li>
-        <li>To improve our services based on feedback and engagement</li>
-      </ul>
-    </div>
-    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
-      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
-        Your Rights & Protection
-      </h3>
-      <ul>
-        <li>You may request access to, correction of, or deletion of your personal information</li>
-        <li>All donor information is stored securely and never sold or traded</li>
-        <li>We comply with Kenyan data protection regulations and PBO requirements</li>
-      </ul>
-    </div>
-    <div style={{ display: "flex", gap: 16, marginBottom: "2rem" }}>
-      <a
-        href="/donate"
-        style={{
-          padding: "14px 28px",
-          fontSize: "1rem",
-          fontWeight: 600,
-          background: "var(--gold)",
-          color: "var(--navy)",
-          border: "none",
-          borderRadius: "var(--radius)",
-          textTransform: "uppercase",
-          letterSpacing: "0.05em",
-          transition: "all 0.3s ease",
-          boxShadow: "0 4px 20px rgba(232, 160, 32, 0.4)",
-        }}
-      >
-        Donate Now
-      </a>
-      <a
-        href="/"
-        style={{
-          padding: "14px 28px",
-          fontSize: "1rem",
-          fontWeight: 600,
-          background: "transparent",
-          color: "var(--gold)",
-          border: "2px solid var(--gold)",
-          borderRadius: "var(--radius)",
-          transition: "all 0.3s ease",
-        }}
-      >
-        Back to Home
-      </a>
-    </div>
-    <p
-      style={{
-        fontSize: "0.9375rem",
-        color: "var(--gray-400)",
-        lineHeight: 1.6,
-      }}
-    >
-      Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013
-    </p>
-  </div>
-);
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How Bloom Care Foundation Kenya collects, uses, discloses and safeguards your information when you interact with our website and services.",
+};
 
 export default function PrivacyPolicyPage() {
   return (
-    <main style={{ paddingTop: "8rem" }}>
-      <Nav />
-      <div>{privacyContent}</div>
-      <Footer />
-    </main>
+    <>
+      <PageHeader
+        eyebrow="Legal"
+        title="Privacy Policy"
+        lead="This policy covers how Bloom Care Foundation Kenya collects, uses, discloses and safeguards your information. We are committed to protecting your privacy and ensuring data security."
+      />
+
+      <section className="section">
+        <div className="container" style={{ maxWidth: 800 }}>
+          <Section title="Information we collect">
+            <li>Name and contact information when you choose to support us</li>
+            <li>Donation details for processing and receipt generation</li>
+            <li>Communication preferences for updates and news</li>
+          </Section>
+
+          <Section title="How we use your information">
+            <li>To process donations and generate tax-compliant receipts</li>
+            <li>To communicate about our programs, events and impact stories</li>
+            <li>To improve our services based on feedback and engagement</li>
+          </Section>
+
+          <Section title="Your rights & protection">
+            <li>You may request access to, correction of, or deletion of your personal information</li>
+            <li>All donor information is stored securely and never sold or traded</li>
+            <li>We comply with Kenyan data protection regulations and PBO requirements</li>
+          </Section>
+
+          <div
+            style={{
+              marginTop: "2.5rem",
+              paddingTop: "1.5rem",
+              borderTop: "2px solid var(--gold)",
+              fontSize: "0.9375rem",
+              color: "var(--gray-500)",
+              lineHeight: 1.7,
+            }}
+          >
+            Questions about this policy? Email{" "}
+            <a href="mailto:info@bloomcarekenya.org" style={{ color: "var(--teal)", fontWeight: 600 }}>
+              info@bloomcarekenya.org
+            </a>
+            <br />
+            Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013
+          </div>
+        </div>
+      </section>
+
+      <section
+        style={{
+          background: "var(--navy)",
+          padding: "4rem 0",
+          textAlign: "center",
+          borderTop: "3px solid var(--teal)",
+        }}
+      >
+        <div className="container">
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
+              color: "var(--white)",
+              marginBottom: "0.75rem",
+            }}
+          >
+            Give with confidence
+          </h2>
+          <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.55)", marginBottom: "2rem" }}>
+            Your data and your donation are handled with care.
+          </p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <a href="/donate" className="btn btn--primary">Donate Now</a>
+            <a href="/contact" className="btn btn--ghost">Contact Us</a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div style={{ marginBottom: "2rem" }}>
+      <h2
+        style={{
+          fontFamily: "var(--font-playfair)",
+          fontSize: "1.375rem",
+          color: "var(--navy)",
+          marginBottom: "0.75rem",
+        }}
+      >
+        {title}
+      </h2>
+      <ul
+        style={{
+          fontSize: "1rem",
+          color: "var(--gray-400)",
+          lineHeight: 1.9,
+          listStyle: "disc",
+          paddingLeft: "1.25rem",
+        }}
+      >
+        {children}
+      </ul>
+    </div>
   );
 }

@@ -1,94 +1,135 @@
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import PageHeader from "@/components/PageHeader";
+import type { Metadata } from "next";
 
-const aboutContent = (
-  <div style={{ padding: "3rem var(--pad-x)" }}>
-    <h1
-      style={{
-        fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
-        fontSize: "clamp(2.5rem, 6vw, 3.5rem)",
-        fontWeight: 700,
-        color: "var(--navy)",
-        marginBottom: "1.5rem",
-        letterSpacing: "-0.03em",
-      }}
-    >
-      About Bloom Care Foundation
-    </h1>
-    <p
-      style={{
-        fontSize: "1.125rem",
-        color: "var(--gray-400)",
-        lineHeight: 1.8,
-        marginBottom: "1.5rem",
-      }}
-    >
-      Bloom Care Foundation Kenya is a registered Public Benefit Organisation (PBO No. NGO-7WULB5J) dedicated to supporting children with autism, sensory processing disorders, developmental delays, and intellectual disabilities — and their families — across Kenya. We believe every child deserves the chance to bloom, regardless of their family's ability to pay.
-    </p>
-    <p
-      style={{
-        fontSize: "1.125rem",
-        color: "var(--gray-400)",
-        lineHeight: 1.8,
-        marginBottom: "2rem",
-      }}
-    >
-      We provide comprehensive therapy, caregiver training, sensory equipment, and nutritional support through five interconnected programs. Our commitment is absolute: no child is ever turned away for inability to pay.
-    </p>
-    <div style={{ display: "flex", gap: 16, marginBottom: "2rem" }}>
-      <a
-        href="/donate"
-        style={{
-          padding: "14px 28px",
-          fontSize: "1rem",
-          fontWeight: 600,
-          background: "var(--gold)",
-          color: "var(--navy)",
-          border: "none",
-          borderRadius: "var(--radius)",
-          textTransform: "uppercase",
-          letterSpacing: "0.05em",
-          transition: "all 0.3s ease",
-          boxShadow: "0 4px 20px rgba(232, 160, 32, 0.4)",
-        }}
-      >
-        Donate Now
-      </a>
-      <a
-        href="/programs"
-        style={{
-          padding: "14px 28px",
-          fontSize: "1rem",
-          fontWeight: 600,
-          background: "transparent",
-          color: "var(--gold)",
-          border: "2px solid var(--gold)",
-          borderRadius: "var(--radius)",
-          transition: "all 0.3s ease",
-        }}
-      >
-        See Our Programs
-      </a>
-    </div>
-    <p
-      style={{
-        fontSize: "0.9375rem",
-        color: "var(--gray-400)",
-        lineHeight: 1.6,
-      }}
-    >
-      Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013 · P.O. Box 328-00206, Kenya
-    </p>
-  </div>
-);
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Bloom Care Foundation Kenya is a registered Public Benefit Organisation supporting children with autism, sensory processing disorders and developmental delays — and their families — across Kenya.",
+};
 
 export default function AboutPage() {
   return (
-    <main style={{ paddingTop: "8rem" }}>
-      <Nav />
-      <div>{aboutContent}</div>
-      <Footer />
-    </main>
+    <>
+      <PageHeader
+        eyebrow="About Us"
+        title="Every child deserves the chance to bloom"
+        lead="Bloom Care Foundation Kenya is a registered Public Benefit Organisation dedicated to children with autism, sensory processing disorders, developmental delays and intellectual disabilities — and their families — across Kenya."
+      />
+
+      <section className="section">
+        <div className="container" style={{ maxWidth: 800 }}>
+          <p
+            style={{
+              fontSize: "1.0625rem",
+              color: "var(--gray-400)",
+              lineHeight: 1.85,
+              marginBottom: "1.5rem",
+            }}
+          >
+            We provide comprehensive therapy, caregiver training, sensory equipment
+            and nutritional support through five interconnected programs. Our
+            commitment is absolute: <strong style={{ color: "var(--navy)" }}>no child
+            is ever turned away for inability to pay.</strong>
+          </p>
+
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "1.5rem",
+              color: "var(--navy)",
+              margin: "2.5rem 0 1rem",
+            }}
+          >
+            Our promise to families
+          </h2>
+          <p
+            style={{
+              fontSize: "1.0625rem",
+              color: "var(--gray-400)",
+              lineHeight: 1.85,
+              marginBottom: "1.5rem",
+            }}
+          >
+            Families carrying a diagnosis often face a double burden: the emotional
+            weight of caring for a child with additional needs, and the practical
+            cost of therapy that few Kenyan households can sustain. We remove the
+            second burden entirely — through weekly therapy sessions, sensory
+            equipment, caregiver training and nutritional support, delivered free of
+            charge to the families who need it most.
+          </p>
+
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "1.5rem",
+              color: "var(--navy)",
+              margin: "2.5rem 0 1rem",
+            }}
+          >
+            Where we work
+          </h2>
+          <p
+            style={{
+              fontSize: "1.0625rem",
+              color: "var(--gray-400)",
+              lineHeight: 1.85,
+              marginBottom: "1.5rem",
+            }}
+          >
+            Our programs run across five operational counties in Kenya, working with
+            schools, hospitals and community spaces to reach children where they
+            already are — not just families who can afford to travel to a clinic.
+          </p>
+
+          <div
+            style={{
+              marginTop: "2.5rem",
+              paddingTop: "1.5rem",
+              borderTop: "2px solid var(--gold)",
+              fontSize: "0.9375rem",
+              color: "var(--gray-500)",
+              lineHeight: 1.7,
+            }}
+          >
+            Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013 · P.O. Box 328-00206, Kenya
+          </div>
+        </div>
+      </section>
+
+      <CTA />
+    </>
+  );
+}
+
+function CTA() {
+  return (
+    <section
+      style={{
+        background: "var(--navy)",
+        padding: "4rem 0",
+        textAlign: "center",
+        borderTop: "3px solid var(--teal)",
+      }}
+    >
+      <div className="container">
+        <h2
+          style={{
+            fontFamily: "var(--font-playfair)",
+            fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
+            color: "var(--white)",
+            marginBottom: "0.75rem",
+          }}
+        >
+          Help a child bloom
+        </h2>
+        <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.55)", marginBottom: "2rem" }}>
+          Your generosity gives a Kenyan child therapy, equipment and hope.
+        </p>
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="/donate" className="btn btn--primary">Donate Now</a>
+          <a href="/contact" className="btn btn--ghost">Contact Us</a>
+        </div>
+      </div>
+    </section>
   );
 }

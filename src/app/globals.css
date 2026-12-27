@@ -12,8 +12,11 @@
   --gray-50: #F7F8FA;
   --gray-100: #ECEEF2;
   --gray-200: #D1D5DE;
+  --gray-300: #D1D5DE;
+  --gray-400: #4B5563;
   --gray-500: #6B7280;
   --gray-700: #374151;
+  --gold-100: #F5E3C3;
   --white: #ffffff;
   --max-w: 1140px;
   --pad-x: clamp(1.25rem, 4vw, 3rem);
@@ -190,6 +193,55 @@ textarea.form-input { resize: vertical; min-height: 140px; }
 @media (max-width: 640px) {
   .section { padding: 2.5rem 0; }
   .container { padding: 0 1rem; }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--gold);
+}
+.nav-link.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.site-header.is-scrolled .nav-link {
+  color: var(--navy);
+}
+.site-header.is-scrolled .nav-link:hover,
+.site-header.is-scrolled .nav-link:focus-visible,
+.site-header.is-scrolled .nav-link.is-active {
+  color: var(--gold);
+}
+.brand-logo {
+  transition: transform 0.3s ease;
+}
+.brand-logo:hover {
+  transform: scale(1.1);
+}
+.nav-donate:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+.board-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(27, 45, 107, 0.1);
+}
+.hamburger:hover {
+  background: var(--gold);
+  color: var(--navy);
 }
 
 /* ============================================================

@@ -1,39 +1,117 @@
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import PageHeader from "@/components/PageHeader";
+import type { Metadata } from "next";
 
-const constitutionContent = (
-  <div style={{ padding: "2rem var(--pad-x)" }}>
-    <h1 style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rm)", fontWeight: 700, color: "var(--navy)", marginBottom: "1rem" }}>
-      Constitution
-    </h1>
-    <p style={{ fontSize: "1.0625rem", color: "var(--gray-500)", lineHeight: 1.75, marginBottom: "1.5rem" }}>
-      Bloom Care Foundation Kenya is constituted under the PBO Act No. 18 of 2013 as a registered Non-Governmental Organisation. Our constitution governs our operations, governance structure, and commitment to transparency and accountability.
-    </p>
-    <ul style={{ fontSize: "0.875rem", color: "var(--gray-500)", lineHeight: 1.5 }}>
-      <li>Registered as an NGO under Kenyan law</li>
-      <li>Governed by a founding board of Kenyan professionals</li>
-      <li>Committed to serving children with developmental conditions regardless of ability to pay</li>
-      <li>Operating under Ministry of Social Services guidelines</li>
-    </ul>
-    <div style={{ display: "flex", gap: 12, marginBottom: "1.5rem" }}>
-      <a href="/donate" className="btn btn--primary" style={{ padding: "10px 20px", fontSize: "0.875rem" }}>
-        Donate Now
-      </a>
-      <a href="/">Return Home</a>
-    </div>
-    <p style={{ fontSize: "0.875rem", color: "var(--gray-500)", lineHeight: 1.5 }}>
-      Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013
-    </p>
-  </div>
-);
+export const metadata: Metadata = {
+  title: "Constitution",
+  description:
+    "The constitution and governance structure of Bloom Care Foundation Kenya, constituted under the PBO Act No. 18 of 2013.",
+};
 
 export default function ConstitutionPage() {
   return (
-    <main style={{ paddingTop: "64px" }}>
-      <Nav />
-      <div>{constitutionContent}</div>
-      <Footer />
-    </main>
+    <>
+      <PageHeader
+        eyebrow="Governance"
+        title="Constitution"
+        lead="Bloom Care Foundation Kenya is constituted under the PBO Act No. 18 of 2013 as a registered Non-Governmental Organisation."
+      />
+
+      <section className="section">
+        <div className="container" style={{ maxWidth: 800 }}>
+          <p
+            style={{
+              fontSize: "1.0625rem",
+              color: "var(--gray-400)",
+              lineHeight: 1.85,
+              marginBottom: "1.5rem",
+            }}
+          >
+            Our constitution governs our operations, governance structure and our
+            commitment to transparency and accountability. It sets out how the
+            foundation is led, how decisions are made and how we remain accountable
+            to the children and families we serve.
+          </p>
+
+          <div
+            style={{
+              background: "var(--gray-50)",
+              border: "1px solid var(--gray-100)",
+              borderLeft: "4px solid var(--gold)",
+              borderRadius: "var(--radius)",
+              padding: "1.5rem 1.75rem",
+              margin: "2rem 0",
+            }}
+          >
+            <h2
+              style={{
+                fontFamily: "var(--font-playfair)",
+                fontSize: "1.25rem",
+                color: "var(--navy)",
+                marginBottom: "0.75rem",
+              }}
+            >
+              Key provisions
+            </h2>
+            <ul
+              style={{
+                fontSize: "1rem",
+                color: "var(--gray-400)",
+                lineHeight: 1.9,
+                listStyle: "disc",
+                paddingLeft: "1.25rem",
+              }}
+            >
+              <li>Registered as an NGO under Kenyan law (Reg. No. NGO-7WULB5J)</li>
+              <li>Governed by a founding board of Kenyan professionals</li>
+              <li>Committed to serving children with developmental conditions regardless of ability to pay</li>
+              <li>Operating under Ministry of Social Services guidelines</li>
+              <li>Bound by the PBO Act No. 18 of 2013 reporting and accountability requirements</li>
+            </ul>
+          </div>
+
+          <div
+            style={{
+              marginTop: "2.5rem",
+              paddingTop: "1.5rem",
+              borderTop: "2px solid var(--gold)",
+              fontSize: "0.9375rem",
+              color: "var(--gray-500)",
+              lineHeight: 1.7,
+            }}
+          >
+            Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013
+          </div>
+        </div>
+      </section>
+
+      <section
+        style={{
+          background: "var(--navy)",
+          padding: "4rem 0",
+          textAlign: "center",
+          borderTop: "3px solid var(--teal)",
+        }}
+      >
+        <div className="container">
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
+              color: "var(--white)",
+              marginBottom: "0.75rem",
+            }}
+          >
+            Questions about our governance?
+          </h2>
+          <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.55)", marginBottom: "2rem" }}>
+            We welcome scrutiny — get in touch with the foundation.
+          </p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <a href="/contact" className="btn btn--primary">Contact Us</a>
+            <a href="/annual-report" className="btn btn--ghost">Annual Report</a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
