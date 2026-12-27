@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   },
   description:
     "Therapeutic and sensory support for children with autism, sensory processing disorder, developmental delays, and intellectual disabilities across Kenya.",
+  icons: {
+    favicon: "/favicon.svg",
+  },
   openGraph: {
     title: "Bloom Care Foundation Kenya",
     description:
