@@ -1,4 +1,3 @@
-import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -6,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 
 const contactContent = (
   <div style={{ padding: "2rem var(--pad-x)" }}>
-    <h1 style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", fontWeight: 700, color: "var(--navy)", marginBottom: "1rem" }}>
+    <h1 style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rm)", fontWeight: 700, color: "var(--navy)", marginBottom: "1rem" }}>
       Contact Us
     </h1>
     <p style={{ fontSize: "1.0625rem", color: "var(--gray-500)", lineHeight: 1.75, marginBottom: "2rem" }}>
