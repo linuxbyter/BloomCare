@@ -7,6 +7,7 @@ const team = [
   { initials: "JM", name: "Julia Wanjiru Mukundi", role: "Treasurer", bg: "var(--purple)" },
   { initials: "EK", name: "Everline Wangari Pius", role: "Director", bg: "var(--rose)" },
   { initials: "PM", name: "Peter Makau Musyoka", role: "Director", bg: "var(--gold)" },
+  { initials: "SM", name: "Sospeter Mbugua Kimani", role: "Director", bg: "var(--green)" },
 ];
 
 export default function HomePage() {
