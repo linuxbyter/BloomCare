@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
-  { href: "/news", label: "Who We Help" },
-  { href: "/about#team", label: "Governance" },
+  { href: "/annual-report", label: "Annual Report" },
+  { href: "/constitution", label: "Constitution" },
+  { href: "/news", label: "News" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/safeguarding", label: "Safeguarding" },
+  { href: "/terms-of-use", label: "Terms of Use" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -87,7 +91,16 @@ export default function Nav() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <Link href="/donate" className="hidden md:inline-flex btn btn--primary" style={{ padding: "8px 20px", fontSize: "0.8125rem" }}>
+          {/* Donate button - always visible on the right, like Advantage Africa */}
+          <Link
+            href="/donate"
+            className="md:inline-flex btn btn--primary"
+            style={{
+              padding: "8px 20px",
+              fontSize: "0.8125rem",
+              fontWeight: 600,
+            }}
+          >
             Donate
           </Link>
 
@@ -136,7 +149,17 @@ export default function Nav() {
               <Link
                 href="/donate"
                 onClick={() => setMobileOpen(false)}
-                style={{ display: "block", marginTop: "0.75rem", padding: "0.75rem", background: "var(--teal)", color: "white", borderRadius: 50, fontSize: "0.875rem", fontWeight: 600, textAlign: "center" }}
+                style={{
+                  display: "block",
+                  marginTop: "0.75rem",
+                  padding: "0.75rem",
+                  background: "var(--teal)",
+                  color: "white",
+                  borderRadius: 50,
+                  fontSize: "0.875rem",
+                  fontWeight: 600,
+                  textAlign: "center",
+                }}
               >
                 Donate
               </Link>
