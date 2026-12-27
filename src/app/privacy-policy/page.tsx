@@ -3,26 +3,102 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 
 const privacyContent = (
-  <div style={{ padding: "2rem var(--pad-x)" }}>
-    <h1 style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rm)", fontWeight: 700, color: "var(--navy)", marginBottom: "1rem" }}>
+  <div style={{ padding: "3rem var(--pad-x)" }}>
+    <h1
+      style={{
+        fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+        fontSize: "clamp(2.5rem, 6vw, 3.5rem)",
+        fontWeight: 700,
+        color: "var(--navy)",
+        marginBottom: "1.5rem",
+        letterSpacing: "-0.03em",
+      }}
+    >
       Privacy Policy
     </h1>
-    <p style={{ fontSize: "1.0625rem", color: "var(--gray-500)", lineHeight: 1.75, marginBottom: "1.5rem" }}>
-      This privacy policy covers how Bloom Care Foundation Kenya collects, uses, discloses, and safeguards your information when you interact with our website and services.
+    <p
+      style={{
+        fontSize: "1.125rem",
+        color: "var(--gray-400)",
+        lineHeight: 1.8,
+        marginBottom: "2rem",
+      }}
+    >
+      This privacy policy covers how Bloom Care Foundation Kenya collects, uses, discloses, and safeguards your information when you interact with our website and services. We are committed to protecting your privacy and ensuring data security.
     </p>
-    <ul style={{ fontSize: "0.875rem", color: "var(--gray-500)", lineHeight: 1.5 }}>
-      <li><strong>Information we collect:</strong> Name, email, phone number, and donation details when you choose to support us.</li>
-      <li><strong>How we use your information:</strong> To process donations, send receipts, communicate about our programs, and improve our services.</li>
-      <li><strong>Data protection:</strong> All donor information is stored securely and not shared with third parties without consent.</li>
-      <li><strong>Your rights:</strong> You may request access to, correction of, or deletion of your personal information at any time.</li>
-    </ul>
-    <div style={{ display: "flex", gap: 12, marginBottom: "1.5rem" }}>
-      <a href="/donate" className="btn btn--primary" style={{ padding: "10px 20px", fontSize: "0.875rem" }}>
+    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
+      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
+
+        Information We Collect
+      </h3>
+      <ul>
+        <li>Name and contact information when you choose to support us</li>
+        <li>Donation details for processing and receipt generation</li>
+        <li>Communication preferences for updates and news</li>
+      </ul>
+    </div>
+    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
+      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
+        How We Use Your Information
+      </h3>
+      <ul>
+        <li>To process donations and generate tax-compliant receipts</li>
+        <li>To communicate about our programs, events, and impact stories</li>
+        <li>To improve our services based on feedback and engagement</li>
+      </ul>
+    </div>
+    <div style={{ fontSize: "1rem", color: "var(--gray-400)", lineHeight: 1.8 }}>
+      <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--gold)", marginBottom: "1rem" }}>
+        Your Rights & Protection
+      </h3>
+      <ul>
+        <li>You may request access to, correction of, or deletion of your personal information</li>
+        <li>All donor information is stored securely and never sold or traded</li>
+        <li>We comply with Kenyan data protection regulations and PBO requirements</li>
+      </ul>
+    </div>
+    <div style={{ display: "flex", gap: 16, marginBottom: "2rem" }}>
+      <a
+        href="/donate"
+        style={{
+          padding: "14px 28px",
+          fontSize: "1rem",
+          fontWeight: 600,
+          background: "var(--gold)",
+          color: "var(--navy)",
+          border: "none",
+          borderRadius: "var(--radius)",
+          textTransform: "uppercase",
+          letterSpacing: "0.05em",
+          transition: "all 0.3s ease",
+          boxShadow: "0 4px 20px rgba(232, 160, 32, 0.4)",
+        }}
+      >
         Donate Now
       </a>
-      <a href="/">Return Home</a>
+      <a
+        href="/"
+        style={{
+          padding: "14px 28px",
+          fontSize: "1rem",
+          fontWeight: 600,
+          background: "transparent",
+          color: "var(--gold)",
+          border: "2px solid var(--gold)",
+          borderRadius: "var(--radius)",
+          transition: "all 0.3s ease",
+        }}
+      >
+        Back to Home
+      </a>
     </div>
-    <p style={{ fontSize: "0.875rem", color: "var(--gray-500)", lineHeight: 1.5 }}>
+    <p
+      style={{
+        fontSize: "0.9375rem",
+        color: "var(--gray-400)",
+        lineHeight: 1.6,
+      }}
+    >
       Reg. No. NGO-7WULB5J · PBO Act No. 18 of 2013
     </p>
   </div>
@@ -30,7 +106,7 @@ const privacyContent = (
 
 export default function PrivacyPolicyPage() {
   return (
-    <main style={{ paddingTop: "64px" }}>
+    <main style={{ paddingTop: "8rem" }}>
       <Nav />
       <div>{privacyContent}</div>
       <Footer />

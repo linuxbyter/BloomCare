@@ -24,7 +24,7 @@ export default function Nav() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 50);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -39,11 +39,13 @@ export default function Nav() {
         left: 0,
         right: 0,
         zIndex: 200,
-        background: scrolled ? "rgba(255,255,255,0.95)" : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: scrolled ? "1px solid var(--gray-100)" : "1px solid transparent",
-        transition: "all 0.3s ease",
+        background: scrolled ? "rgba(255, 255, 255, 0.9)" : "var(--navy)",
+        backdropFilter: scrolled ? "blur(10px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(10px)" : "none",
+        borderBottom: "2px solid var(--gold)",
+        transition: "all 0.4s ease",
+        height: "8rem",
+        padding: "0 var(--pad-x)",
       }}
     >
       <div
@@ -52,123 +54,145 @@ export default function Nav() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          height: 64,
+          height: "100%",
+          padding: "0 var(--pad-x)",
         }}
       >
-        {/* Desktop */}
-        <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        {/* Logo + Name - creative, gold accent */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <Link
+            href="/"
+            style={{ display: "flex", alignItems: "center", gap: "0.5rem", textDecoration: "none" }}
+          >
             <img
               src="/images/logo.jpg"
               alt="Bloom Care"
-              width={32}
-              height={32}
-              style={{ borderRadius: "50%", objectFit: "cover" }}
+              width={44}
+              height={44}
+              style={{
+                borderRadius: "50%",
+                objectFit: "cover",
+                boxShadow: "0 4px 20px rgba(43, 174, 142, 0.4)",
+                transition: "transform 0.3s ease",
+              }}
+              onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+              onMouseOut={(e) => e.target.style.transform = "scale(1)"}}
             />
-            <span style={{ fontSize: "0.9375rem", fontWeight: 700, color: "var(--navy)" }}>
-              bloom<span style={{ color: "var(--teal)" }}>care</span>
+            <span
+              style={{
+                fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+                fontSize: "1.5rem",
+                fontWeight: 700,
+                color: "var(--gold)",
+                letterSpacing: "0.02em",
+              }}
+            >
+              bloom<span style={{ color: "var(--white)" }}>care</span>
             </span>
           </Link>
-
-          <nav className="hidden md:flex" style={{ display: "flex", alignItems: "center", gap: "0.25rem" }} aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                style={{
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  color: "var(--gray-500)",
-                  padding: "6px 14px",
-                  borderRadius: 8,
-                  transition: "color 0.2s ease",
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "var(--navy)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = "var(--gray-500)"; }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          {/* Donate button - always visible on the right, like Advantage Africa */}
+        {/* Main Navigation - creative hover effects */}
+        <nav
+          className="hidden md:flex items-center gap-8"
+          style={{ display: "flex", alignItems: "center" }}
+          aria-label="Main navigation"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              style={{
+                fontSize: "0.9375rem",
+                fontWeight: 500,
+                color: "var(--gray-300)",
+                textTransform: "uppercase",
+                letterSpacing: "0.1em",
+                transition: "color 0.3s ease, letter-spacing 0.3s ease",
+                position: "relative",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = "var(--gold)";
+                e.currentTarget.style.textShadow = "0 0 15px var(--gold)";
+              }}
+              onMouseLeave={(e) => {
+                const isScrolled = window.scrollY > 50;
+                e.currentTarget.style.color = isScrolled ? "var(--navy)" : "var(--gray-300)";
+                e.currentTarget.style.textShadow = "none";
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Donate Button - prominent, gold on navy */}
+        <div style={{ marginRight: "-2rem" }}>
           <Link
             href="/donate"
-            className="md:inline-flex btn btn--primary"
             style={{
-              padding: "8px 20px",
-              fontSize: "0.8125rem",
+              padding: "14px 32px",
+              fontSize: "0.9375rem",
               fontWeight: 600,
+              background: "var(--navy)",
+              color: "var(--gold)",
+              border: "2px solid var(--gold)",
+              borderRadius: "var(--radius)",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              transition: "all 0.3s ease",
+              boxShadow: "0 4px 20px rgba(232, 160, 32, 0.4)",
+              position: "relative",
+              overflow: "hidden",
             }}
           >
-            Donate
+            Donate Now
           </Link>
-
-          {/* Mobile hamburger */}
-          <button
-            type="button"
-            className="md:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            style={{ background: "none", border: "none", cursor: "pointer", padding: 8 }}
-          >
-            <svg width="20" height="20" fill="none" stroke="var(--navy)" viewBox="0 0 24 24">
-              {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
         </div>
-      </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="md:hidden"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            style={{ overflow: "hidden", background: "var(--white)", borderBottom: "1px solid var(--gray-100)" }}
+        {/* Mobile hamburger - gold accent */}
+        <button
+          type="button"
+          className="md:hidden"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          style={{
+            background: "var(--navy)",
+            border: "2px solid var(--gold)",
+            borderRadius: "var(--radius)",
+            width: "56px",
+            height: "56px",
+            cursor: "pointer",
+            padding: 0,
+            color: "var(--gold)",
+          }}
+        >
+          <svg
+            width="28"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
           >
-            <div className="container" style={{ padding: "1rem var(--pad-x)" }}>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  style={{ display: "block", padding: "0.75rem 0", fontSize: "0.9375rem", fontWeight: 500, color: "var(--gray-700)", borderBottom: "1px solid var(--gray-100)" }}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/donate"
-                onClick={() => setMobileOpen(false)}
-                style={{
-                  display: "block",
-                  marginTop: "0.75rem",
-                  padding: "0.75rem",
-                  background: "var(--teal)",
-                  color: "white",
-                  borderRadius: 50,
-                  fontSize: "0.875rem",
-                  fontWeight: 600,
-                  textAlign: "center",
-                }}
-              >
-                Donate
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {mobileOpen ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
+      </div>
     </header>
   );
 }
