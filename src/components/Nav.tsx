@@ -105,23 +105,7 @@ export default function Nav() {
 
         {/* Right side: donate + hamburger */}
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <Link
-            href="/donate"
-            className="nav-donate"
-            style={{
-              padding: "12px 26px",
-              fontSize: "0.875rem",
-              fontWeight: 700,
-              background: "var(--navy)",
-              color: "var(--gold)",
-              border: "2px solid var(--gold)",
-              borderRadius: "var(--radius)",
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-              whiteSpace: "nowrap",
-              transition: "background 0.25s ease, color 0.25s ease",
-            }}
-          >
+          <Link href="/donate" className="nav-donate">
             Donate Now
           </Link>
 
@@ -133,7 +117,7 @@ export default function Nav() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             style={{
               background: "var(--navy)",
-              border: "2px solid var(--gold)",
+              border: "none",
               borderRadius: "var(--radius)",
               width: 48,
               height: 48,

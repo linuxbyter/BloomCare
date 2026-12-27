@@ -80,7 +80,6 @@ export default function Hero() {
               textTransform: "uppercase",
               color: "var(--gold)",
               marginBottom: "1.5rem",
-              textShadow: "0 2px 10px rgba(232, 160, 32, 0.5)",
             }}
           >
             Public Benefit Organisation · Kenya
@@ -120,21 +119,8 @@ export default function Hero() {
               <button
                 key={val}
                 type="button"
+                className="amount-btn"
                 onClick={() => window.location.href = `/donate?amount=${val}`}
-                style={{
-                  padding: "14px 28px",
-                  borderRadius: "var(--radius)",
-                  fontSize: "0.875rem",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  border: "2px solid var(--gold)",
-                  background: "rgba(255, 255, 255, 0.2)",
-                  color: "var(--gold)",
-                  transition: "all 200ms ease",
-                  whiteSpace: "nowrap",
-                  backdropFilter: "blur(8px)",
-                  minWidth: "130px",
-                }}
               >
                 KES {val.toLocaleString()}
               </button>
@@ -143,37 +129,10 @@ export default function Hero() {
 
           {/* CTA buttons - navy gold combo */}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link
-              href="/donate"
-              style={{
-                padding: "16px 36px",
-                borderRadius: "var(--radius)",
-                fontSize: "1rem",
-                fontWeight: 600,
-                background: "var(--gold)",
-                color: "var(--navy)",
-                border: "none",
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                transition: "all 0.3s ease",
-                boxShadow: "0 8px 25px rgba(232, 160, 32, 0.5)",
-              }}
-            >
+            <Link href="/donate" className="hero-btn hero-btn--gold">
               Donate Now
             </Link>
-            <Link
-              href="/programs"
-              style={{
-                padding: "16px 36px",
-                borderRadius: "var(--radius)",
-                fontSize: "1rem",
-                fontWeight: 600,
-                background: "var(--white)",
-                color: "var(--navy)",
-                border: "2px solid var(--gold)",
-                transition: "all 0.3s ease",
-              }}
-            >
+            <Link href="/programs" className="hero-btn">
               See Our Programs
             </Link>
           </div>
